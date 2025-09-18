@@ -175,7 +175,7 @@ class GribFiles():
                     # so we can drop those fields.
                     bad_12h_vars = ['APCP_P8_L1_GLL0_acc12h', \
                         'APCP_P8_L1_GLC0_acc12h', 'APCP_P8_L1_GST0_acc12h']
-                    if fhr != 12 and var in bad_12h_vars:
+                    if var in bad_12h_vars:
                         print(f'dropping {var}')
                         ds.drop(var)
                         continue
@@ -183,7 +183,8 @@ class GribFiles():
                     # All the variables that need to be renamed. In most cases,
                     # exclude the "1h" ("6h" for global) accumulated variables
                     accum_freq = 6 if 'global' in self.model else 1
-                    if suf in suffix and suffix != f'{suf}{accum_freq}h':
+                    suffixes = [f'{suf}{accum_freq}h' for accum_freq in [1,6]]
+                    if suf in suffix and suffix not in suffixes:
                         contains_suffix.append(suf)
 
                 if contains_suffix and needs_renaming:
